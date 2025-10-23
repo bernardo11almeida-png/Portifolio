@@ -1,0 +1,278 @@
+╔════════════════════════════════════════════════════════════════════╗
+║                    PYTHON QUICK REFERENCE                          ║
+║                     (Cheat Sheet for Beginners)                    ║
+╚════════════════════════════════════════════════════════════════════╝
+
+📌 BASIC SYNTAX
+═══════════════════════════════════════════════════════════════════
+
+# Comments start with #
+print("Hello, World!")          # Print to console
+name = "Alice"                  # Variable assignment
+age = 25                        # No type declaration needed
+
+═══════════════════════════════════════════════════════════════════
+
+📊 DATA TYPES
+═══════════════════════════════════════════════════════════════════
+
+Integer         x = 42
+Float           y = 3.14
+String          s = "hello"
+Boolean         b = True / False
+List            nums = [1, 2, 3]
+Tuple           coords = (10, 20)        # Immutable
+Dictionary      person = {"name": "Alice", "age": 25}
+Set             unique = {1, 2, 3}       # No duplicates
+
+═══════════════════════════════════════════════════════════════════
+
+🔢 OPERATORS
+═══════════════════════════════════════════════════════════════════
+
+Arithmetic:     +  -  *  /  //  %  **
+Comparison:     ==  !=  <  >  <=  >=
+Logical:        and  or  not
+Assignment:     =  +=  -=  *=  /=
+
+Examples:
+  5 + 3         # 8
+  5 / 2         # 2.5
+  5 // 2        # 2 (integer division)
+  5 % 2         # 1 (remainder)
+  2 ** 3        # 8 (power)
+
+═══════════════════════════════════════════════════════════════════
+
+📝 STRINGS
+═══════════════════════════════════════════════════════════════════
+
+text = "Hello"
+text.upper()              # "HELLO"
+text.lower()              # "hello"
+text.replace("H", "J")    # "Jello"
+len(text)                 # 5
+text[0]                   # "H"
+text[-1]                  # "o"
+text[1:4]                 # "ell"
+
+Formatting:
+  f"Hi {name}, you are {age} years old"
+  "Hi " + name
+
+═══════════════════════════════════════════════════════════════════
+
+📋 LISTS
+═══════════════════════════════════════════════════════════════════
+
+fruits = ["apple", "banana", "cherry"]
+
+fruits[0]                 # "apple"
+fruits[-1]                # "cherry"
+fruits.append("orange")   # Add to end
+fruits.insert(1, "kiwi")  # Insert at index
+fruits.remove("banana")   # Remove by value
+fruits.pop()              # Remove last item
+len(fruits)               # Length
+fruits.sort()             # Sort in place
+sorted(fruits)            # Return sorted copy
+
+═══════════════════════════════════════════════════════════════════
+
+📖 DICTIONARIES
+═══════════════════════════════════════════════════════════════════
+
+person = {"name": "Alice", "age": 25}
+
+person["name"]            # "Alice"
+person["city"] = "NYC"    # Add new key
+person.get("age")         # 25
+person.keys()             # dict_keys(['name', 'age', 'city'])
+person.values()           # dict_values(['Alice', 25, 'NYC'])
+person.items()            # Key-value pairs
+
+═══════════════════════════════════════════════════════════════════
+
+🔀 CONTROL FLOW
+═══════════════════════════════════════════════════════════════════
+
+If/Else:
+  if x > 0:
+      print("Positive")
+  elif x < 0:
+      print("Negative")
+  else:
+      print("Zero")
+
+For Loop:
+  for i in range(5):        # 0, 1, 2, 3, 4
+      print(i)
+  
+  for fruit in fruits:
+      print(fruit)
+
+While Loop:
+  count = 0
+  while count < 5:
+      print(count)
+      count += 1
+
+Break/Continue:
+  for i in range(10):
+      if i == 5:
+          break           # Exit loop
+      if i % 2 == 0:
+          continue        # Skip to next iteration
+      print(i)
+
+═══════════════════════════════════════════════════════════════════
+
+⚡ FUNCTIONS
+═══════════════════════════════════════════════════════════════════
+
+Basic:
+  def greet(name):
+      return f"Hello, {name}!"
+  
+  result = greet("Alice")
+
+With default parameters:
+  def greet(name, title="Mr."):
+      return f"Hello, {title} {name}!"
+
+Multiple returns:
+  def get_stats(numbers):
+      return min(numbers), max(numbers), sum(numbers)
+  
+  minimum, maximum, total = get_stats([1, 2, 3, 4, 5])
+
+Lambda (anonymous):
+  square = lambda x: x ** 2
+  square(5)  # 25
+
+═══════════════════════════════════════════════════════════════════
+
+📦 LIST COMPREHENSION
+═══════════════════════════════════════════════════════════════════
+
+squares = [x**2 for x in range(10)]
+evens = [x for x in range(20) if x % 2 == 0]
+words = [word.upper() for word in ["hello", "world"]]
+
+═══════════════════════════════════════════════════════════════════
+
+📥 INPUT/OUTPUT
+═══════════════════════════════════════════════════════════════════
+
+Output:
+  print("Hello")
+  print(f"Value: {x}")
+  print("A", "B", "C", sep="-")  # A-B-C
+
+Input:
+  name = input("Enter name: ")
+  age = int(input("Enter age: "))
+  price = float(input("Enter price: "))
+
+═══════════════════════════════════════════════════════════════════
+
+📂 FILE OPERATIONS
+═══════════════════════════════════════════════════════════════════
+
+Read:
+  with open("file.txt", "r") as f:
+      content = f.read()
+      # or line by line:
+      for line in f:
+          print(line)
+
+Write:
+  with open("file.txt", "w") as f:
+      f.write("Hello, World!")
+
+Append:
+  with open("file.txt", "a") as f:
+      f.write("More text")
+
+═══════════════════════════════════════════════════════════════════
+
+📚 COMMON MODULES
+═══════════════════════════════════════════════════════════════════
+
+import math
+  math.sqrt(16)           # 4.0
+  math.pi                 # 3.14159...
+  math.ceil(3.2)          # 4
+  math.floor(3.8)         # 3
+
+import random
+  random.randint(1, 10)   # Random integer
+  random.choice([1,2,3])  # Random element
+  random.shuffle(list)    # Shuffle in place
+
+from datetime import datetime
+  datetime.now()          # Current date/time
+  datetime.now().strftime("%Y-%m-%d")
+
+import json
+  json.dumps(dict)        # Dict to JSON string
+  json.loads(string)      # JSON string to dict
+
+═══════════════════════════════════════════════════════════════════
+
+❗ ERROR HANDLING
+═══════════════════════════════════════════════════════════════════
+
+try:
+    x = 10 / 0
+except ZeroDivisionError:
+    print("Cannot divide by zero!")
+except Exception as e:
+    print(f"Error: {e}")
+finally:
+    print("This always runs")
+
+═══════════════════════════════════════════════════════════════════
+
+🔧 USEFUL BUILT-IN FUNCTIONS
+═══════════════════════════════════════════════════════════════════
+
+len(collection)           # Length
+type(variable)            # Data type
+range(start, stop, step)  # Number sequence
+sum(numbers)              # Sum of list
+min(numbers)              # Minimum
+max(numbers)              # Maximum
+abs(-5)                   # Absolute value: 5
+round(3.14159, 2)         # 3.14
+sorted(list)              # Return sorted copy
+enumerate(list)           # Index + value pairs
+zip(list1, list2)         # Combine lists
+
+═══════════════════════════════════════════════════════════════════
+
+💡 TIPS & TRICKS
+═══════════════════════════════════════════════════════════════════
+
+✓ Use descriptive variable names
+✓ Follow PEP 8 style guide (spaces, naming conventions)
+✓ Comment your code
+✓ Use functions to organize code
+✓ Don't repeat yourself (DRY principle)
+✓ Test your code with different inputs
+✓ Read error messages carefully
+
+═══════════════════════════════════════════════════════════════════
+
+🐍 Python Zen (import this)
+═══════════════════════════════════════════════════════════════════
+
+• Beautiful is better than ugly
+• Simple is better than complex
+• Readability counts
+• Errors should never pass silently
+• There should be one obvious way to do it
+
+═══════════════════════════════════════════════════════════════════
+
+Keep this handy as you learn! 🚀
